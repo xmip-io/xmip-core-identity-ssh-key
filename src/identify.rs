@@ -62,16 +62,19 @@ impl TransportIdentifier for SshKey {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use stream::Stream;
-    use xcore::{Established, Layer, StreamId};
+    use stream::XmipStream;
+    use xcore::{Established, Layer, XmipStreamId};
 
     const FINGERPRINT: &str = "SHA256:nThbg6kXUpJWGl7E1IGOCspRomTxdCARLviKw6E5SY8";
 
-    fn stream() -> Stream {
-        Stream::new(StreamId::new(1), b"<order/>".to_vec(), None)
+    fn stream() -> XmipStream {
+        XmipStream::new(XmipStreamId::new(1), b"<order/>".to_vec(), None)
     }
 
-    fn pushed<'a>(_stream: &'a Stream, properties: &'a [(String, String)]) -> StreamArrival<'a> {
+    fn pushed<'a>(
+        _stream: &'a XmipStream,
+        properties: &'a [(String, String)],
+    ) -> StreamArrival<'a> {
         StreamArrival::new(Arriving::Pushed, "sftp://xmip/in", properties)
     }
 
